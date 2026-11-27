@@ -1,0 +1,11 @@
+{
+  // Used by editors and Vitest only; builds use tsconfig.server.json and tsconfig.web.json
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["src", "test", "e2e", "vitest.config.ts", "playwright.config.ts"]
+}

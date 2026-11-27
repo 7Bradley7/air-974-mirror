@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><title>Controller</title></head>
+<body>
+<form data-testid="join">
+  <label>Code <input name="code" autocomplete="off"></label>
+  <label>Name <input name="name"></label>
+  <button>Join</button>
+</form>
+<button data-testid="btn-a" disabled>A</button>
+<p data-testid="status">Not connected</p>
+<script>
+const ws = new WebSocket(location.origin.replace('http', 'ws'));
+const $ = (s) => document.querySelector(s);
+$('[data-testid=join]').onsubmit = (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  ws.send(JSON.stringify({ type: 'join', code: f.get('code'), name: f.get('name') }));
+};
+$('[data-testid=btn-a]').addEventListener('touchstart', () => ws.send(JSON.stringify({ type: 'input', button: 'A' })));
+ws.onmessage = (e) => {
+  const m = JSON.parse(e.data);
+  if (m.type === 'joined') { $('[data-testid=status]').textContent = 'Connected'; $('[data-testid=btn-a]').disabled = false; }
+  if (m.type === 'vibrate') $('[data-testid=status]').textContent = 'Vibrated';
+};
+</script></body></html>

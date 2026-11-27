@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EpiAirConsole – console (prototype)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="console">
+    <main>
+      <h1>EpiAirConsole <small>prototype</small></h1>
+      <section class="join" aria-labelledby="join-title">
+        <h2 id="join-title">Join with your phone</h2>
+        <p class="code"><span class="visually-hidden">Room code: </span><span id="room-code">····</span></p>
+        <p>Open <a id="join-url" href="/controller">…</a></p>
+      </section>
+      <p id="status" role="status" aria-live="polite">Connecting to the server…</p>
+      <section aria-labelledby="players-title">
+        <h2 id="players-title">Players <small>(presses · last round trip)</small></h2>
+        <p id="empty">No player yet.</p>
+        <ul id="players"></ul>
+      </section>
+    </main>
+    <script type="module" src="/js/web/console.js"></script>
+  </body>
+</html>

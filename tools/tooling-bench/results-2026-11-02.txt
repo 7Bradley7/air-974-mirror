@@ -1,0 +1,34 @@
+Tooling benchmark — EpiAirConsole — November 2, 2026
+Machine: 2 vCPU Linux container, Node v22.23.4 (smaller than a GitHub-hosted runner)
+Corpus: 30 test files / 720 tests; 231 TypeScript files / ~36k lines for lint and format
+Each line = median of 5 runs (wall clock, includes process start)
+
+== Machine: 2 CPU, Node v22.23.4
+== Unit tests (30 files, 720 tests)
+vitest run                                    median   4608 ms   runs: 4615 4573 4670 4595 4608 
+vitest run --no-isolate                       median   1055 ms   runs: 1014 1055 1071 1124 956 
+jest + @swc/jest                              median   1904 ms   runs: 2034 1834 1911 1813 1904 
+vitest, 1 file                                median    711 ms   runs: 768 731 694 654 711 
+jest, 1 file                                  median    680 ms   runs: 654 655 740 680 698 
+== Lint / format / typecheck (231 files, ~36k lines)
+eslint (typescript-eslint recommended)        median   3901 ms   runs: 3797 3946 4200 3901 3796 
+eslint (type-aware)                           median   9914 ms   runs: 10031 9914 9420 10023 9427 
+prettier --check                              median   4033 ms   runs: 4066 4127 3956 4033 3726 
+biome check (lint + format)                   median    648 ms   runs: 641 640 648 676 694 
+oxlint                                        median    297 ms   runs: 304 297 258 297 304 
+tsc --noEmit (TypeScript 5.9.3)               median   3569 ms   runs: 3781 3732 3537 3529 3569 
+== End-to-end (console + 3 emulated phones)
+playwright test                               median   2465 ms   runs: 2478 2456 2547 2465 2454 
+tsc --noEmit (TypeScript 7.0.2)               median    542 ms   runs: 517 525 542 583 616
+
+== Promise safety probe (probe/promises.ts: 1 floating promise, 1 misused promise)
+biome lint (nursery noFloatingPromises + noMisusedPromises): 2 errors found
+eslint (typescript-eslint recommendedTypeChecked):            2 errors found
+
+== Load bots (bots and server on the same 2-CPU machine, 20 s each, 10 inputs/s per phone)
+rooms=10 players/room=8 sockets=90 rate=10/s/player duration=20s setup=0.2s
+round trips=15841 median=0.6ms p95=3.8ms p99=8.1ms unanswered=0 errors=0
+rooms=50 players/room=8 sockets=450 rate=10/s/player duration=20s setup=0.6s
+round trips=79533 median=0.9ms p95=3.5ms p99=13.2ms unanswered=0 errors=0
+rooms=100 players/room=8 sockets=900 rate=10/s/player duration=20s setup=0.9s
+round trips=158573 median=1.2ms p95=6.7ms p99=23.4ms unanswered=0 errors=0

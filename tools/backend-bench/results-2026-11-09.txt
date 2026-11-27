@@ -1,0 +1,50 @@
+Backend benchmark — EpiAirConsole — November 9, 2026
+Machine: 2 vCPU Linux container. Server pinned to CPU 0, bots pinned to CPU 1 (taskset).
+Runtimes: Node v22.23.4, Bun 1.4.4, go1.24.7, Python 3.13.17 (websockets 17.4)
+Load: 8 bot phones + 1 bot console per room, 10 inputs/s per phone, 20 s per run.
+CPU = % of one core. RSS from /proc.
+
+===== Run 3 (used in ADR-002) =====
+== node: startup 148 ms, idle RSS 70 MB
+   rooms=100 sockets=900 | round trips=158828 median=1.0ms p95=3.5ms p99=8.8ms unanswered=0 errors=0 | server CPU ~24% of 1 core | peak RSS 90 MB
+   rooms=250 sockets=2250 | round trips=395993 median=1.9ms p95=7.8ms p99=14.3ms unanswered=0 errors=0 | server CPU ~49% of 1 core | peak RSS 109 MB
+== bun-ws: startup 47 ms, idle RSS 27 MB
+   rooms=100 sockets=900 | round trips=158891 median=0.7ms p95=2.3ms p99=13.9ms unanswered=0 errors=0 | server CPU ~16% of 1 core | peak RSS 49 MB
+   rooms=250 sockets=2250 | round trips=395308 median=1.4ms p95=5.7ms p99=15.0ms unanswered=0 errors=0 | server CPU ~36% of 1 core | peak RSS 67 MB
+== bun: startup 24 ms, idle RSS 17 MB
+   rooms=100 sockets=900 | round trips=158861 median=0.6ms p95=2.0ms p99=6.4ms unanswered=0 errors=0 | server CPU ~13% of 1 core | peak RSS 31 MB
+   rooms=250 sockets=2250 | round trips=395589 median=1.2ms p95=5.3ms p99=12.4ms unanswered=0 errors=0 | server CPU ~31% of 1 core | peak RSS 33 MB
+== go: startup 11 ms, idle RSS 7 MB
+   rooms=100 sockets=900 | round trips=159200 median=5.1ms p95=20.5ms p99=28.7ms unanswered=0 errors=0 | server CPU ~28% of 1 core | peak RSS 67 MB
+   rooms=250 sockets=2250 | round trips=396995 median=7.6ms p95=37.8ms p99=61.0ms unanswered=0 errors=0 | server CPU ~64% of 1 core | peak RSS 156 MB
+== python: startup 87 ms, idle RSS 24 MB
+   rooms=100 sockets=900 | round trips=159200 median=59.9ms p95=158.2ms p99=254.9ms unanswered=0 errors=0 | server CPU ~73% of 1 core | peak RSS 195 MB
+   rooms=250 sockets=2250 | round trips=113597 median=7939.0ms p95=14678.6ms p99=14804.6ms unanswered=282637 errors=0 | server CPU ~111% of 1 core | peak RSS 454 MB
+
+===== Run 1 (without bun-ws) =====
+== node: startup 131 ms, idle RSS 70 MB
+   rooms=100 sockets=900 | round trips=158727 median=1.0ms p95=4.2ms p99=16.4ms unanswered=0 errors=0 | server CPU ~26% of 1 core | peak RSS 89 MB
+   rooms=250 sockets=2250 | round trips=396186 median=2.3ms p95=9.6ms p99=18.2ms unanswered=0 errors=0 | server CPU ~54% of 1 core | peak RSS 110 MB
+== bun: startup 35 ms, idle RSS 17 MB
+   rooms=100 sockets=900 | round trips=158704 median=0.6ms p95=2.4ms p99=9.3ms unanswered=0 errors=0 | server CPU ~15% of 1 core | peak RSS 30 MB
+   rooms=250 sockets=2250 | round trips=379412 median=1.5ms p95=17.1ms p99=180.6ms unanswered=0 errors=0 | server CPU ~33% of 1 core | peak RSS 32 MB
+== go: startup 8 ms, idle RSS 7 MB
+   rooms=100 sockets=900 | round trips=158884 median=2.0ms p95=12.9ms p99=26.5ms unanswered=0 errors=0 | server CPU ~31% of 1 core | peak RSS 67 MB
+   rooms=250 sockets=2250 | round trips=396925 median=6.5ms p95=31.8ms p99=57.1ms unanswered=0 errors=0 | server CPU ~64% of 1 core | peak RSS 155 MB
+== python: startup 106 ms, idle RSS 24 MB
+   rooms=100 sockets=900 | round trips=159200 median=54.0ms p95=84.6ms p99=157.5ms unanswered=0 errors=0 | server CPU ~71% of 1 core | peak RSS 195 MB
+   rooms=250 sockets=2250 | round trips=121372 median=6927.6ms p95=14038.8ms p99=14329.0ms unanswered=276628 errors=0 | server CPU ~108% of 1 core | peak RSS 453 MB
+
+===== Run 2 (without bun-ws) =====
+== node: startup 125 ms, idle RSS 70 MB
+   rooms=100 sockets=900 | round trips=158914 median=0.7ms p95=2.6ms p99=17.0ms unanswered=0 errors=0 | server CPU ~23% of 1 core | peak RSS 88 MB
+   rooms=250 sockets=2250 | round trips=396658 median=1.9ms p95=5.8ms p99=9.4ms unanswered=0 errors=0 | server CPU ~50% of 1 core | peak RSS 109 MB
+== bun: startup 23 ms, idle RSS 17 MB
+   rooms=100 sockets=900 | round trips=158851 median=0.7ms p95=2.4ms p99=8.0ms unanswered=0 errors=0 | server CPU ~14% of 1 core | peak RSS 30 MB
+   rooms=250 sockets=2250 | round trips=395429 median=1.4ms p95=6.4ms p99=22.9ms unanswered=0 errors=0 | server CPU ~32% of 1 core | peak RSS 32 MB
+== go: startup 12 ms, idle RSS 7 MB
+   rooms=100 sockets=900 | round trips=158202 median=4.5ms p95=20.5ms p99=33.4ms unanswered=0 errors=0 | server CPU ~28% of 1 core | peak RSS 67 MB
+   rooms=250 sockets=2250 | round trips=397071 median=9.4ms p95=47.2ms p99=64.4ms unanswered=0 errors=0 | server CPU ~63% of 1 core | peak RSS 155 MB
+== python: startup 77 ms, idle RSS 24 MB
+   rooms=100 sockets=900 | round trips=159200 median=51.7ms p95=90.4ms p99=187.9ms unanswered=0 errors=0 | server CPU ~73% of 1 core | peak RSS 195 MB
+   rooms=250 sockets=2250 | round trips=109905 median=6762.2ms p95=14643.4ms p99=14886.7ms unanswered=286526 errors=0 | server CPU ~108% of 1 core | peak RSS 454 MB

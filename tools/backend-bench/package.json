@@ -1,0 +1,20 @@
+{
+  "name": "backend-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Same room relay server in Node/TypeScript, Bun, Go and Python, measured with the same load bots",
+  "dependencies": {
+    "ws": "^8.22.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "typescript": "5.9"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cd go && go build -o server .",
+    "measure": "npm run build && bash scripts/measure.sh 100 250"
+  }
+}

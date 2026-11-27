@@ -1,0 +1,1 @@
+{ "linter": { "rules": { "nursery": { "noFloatingPromises": "error", "noMisusedPromises": "error" } } } }

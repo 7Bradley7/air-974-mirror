@@ -1,0 +1,35 @@
+Hosting benchmark — Render Free (Frankfurt) — November 1, 2026
+Server: https://test-herbergement.onrender.com (hosting-bench, Docker image)
+Client: bench.js run from Marseille
+Note: raw output below is verbatim; the script printed French labels at the time
+(médiane = median, connectés = connected, aucune erreur = no errors,
+sans coupure = no drop, uptime serveur = server uptime, seuil = threshold).
+
+$ node bench.js rtt https://test-herbergement.onrender.com
+
+== RTT : 1000 allers-retours vers wss://test-herbergement.onrender.com
+médiane 28.3 ms · p95 32.1 ms · max 54.0 ms
+OK (seuil < 60 ms médian)
+
+$ node bench.js load https://test-herbergement.onrender.com
+
+== Charge : 50 clients, 1 msg / 100 ms chacun, 60 s
+50/50 connectés · 23057 messages · médiane 28.6 ms · p95 36.2 ms
+OK (aucune erreur)
+
+$ node bench.js soak https://test-herbergement.onrender.com
+
+== Connexion longue : 30 min, 1 message / 2 s
+  5 min ok
+  10 min ok
+  15 min ok
+  20 min ok
+  25 min ok
+OK : 879 messages sans coupure
+
+$ node bench.js cold https://test-herbergement.onrender.com
+
+== Cold start : premier accès à https://test-herbergement.onrender.com/health
+HTTP /health : 13.5 s (uptime serveur 7 s)
+Ouverture WebSocket juste après : 136.4 ms
+OK (seuil < 60 s)

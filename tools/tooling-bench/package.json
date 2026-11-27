@@ -1,0 +1,35 @@
+{
+  "name": "tooling-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@swc/core": "^1.16.21",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.14.0",
+    "jest": "^30.5.2",
+    "oxlint": "^1.90.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5",
+    "ws": "^8.22.1"
+  },
+  "description": "Tooling benchmark for EpiAirConsole: unit tests, lint/format, e2e and load tools",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "bench": "npm run generate && bash scripts/bench.sh",
+    "test": "vitest run",
+    "test:jest": "jest",
+    "lint": "biome check",
+    "e2e": "playwright test",
+    "load": "node load/bots.mjs ws://localhost:4173",
+    "e2e:server": "node e2e/app/server.mjs"
+  }
+}

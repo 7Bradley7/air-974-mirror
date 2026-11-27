@@ -1,0 +1,179 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1226;
+  --fg: #f2f3fa;
+  --muted: #a9adc8;
+  --a: #2fd17a;
+  --b: #4f8cff;
+  --warn: #ff9d3c;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+small {
+  color: var(--muted);
+  font-weight: normal;
+}
+a {
+  color: var(--b);
+}
+.over-target {
+  color: var(--warn);
+  font-weight: bold;
+}
+
+/* ---------- Console ---------- */
+.console h1 {
+  font-size: 2rem;
+}
+.console .code {
+  font-size: 5rem;
+  letter-spacing: 0.3em;
+  font-weight: 800;
+  margin: 0.5rem 0;
+}
+.console #players {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.console .player {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #1c2142;
+}
+.console .player .name {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.console .player .presses {
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.console .player .rtt {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.console .player.flash[data-button="A"] {
+  animation: flash-a 250ms ease-out;
+}
+.console .player.flash[data-button="B"] {
+  animation: flash-b 250ms ease-out;
+}
+@keyframes flash-a {
+  from {
+    background: var(--a);
+  }
+  to {
+    background: #1c2142;
+  }
+}
+@keyframes flash-b {
+  from {
+    background: var(--b);
+  }
+  to {
+    background: #1c2142;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console .player.flash[data-button="A"] {
+    animation: none;
+    outline: 4px solid var(--a);
+  }
+  .console .player.flash[data-button="B"] {
+    animation: none;
+    outline: 4px solid var(--b);
+  }
+}
+
+/* ---------- Controller ---------- */
+.controller {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.controller main {
+  max-width: 480px;
+}
+/* :not([hidden]) so the hidden attribute still hides the form once joined */
+.controller form:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+}
+.controller input,
+.controller form button {
+  font-size: 1.3rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 0;
+}
+.controller #code {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+.controller .buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.controller .pad-btn {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #0f1226;
+  touch-action: none; /* no double-tap zoom, no scroll gesture on the buttons */
+  -webkit-tap-highlight-color: transparent;
+}
+.controller .pad-btn.a {
+  background: var(--a);
+}
+.controller .pad-btn.b {
+  background: var(--b);
+}
+.controller .pad-btn:active {
+  transform: scale(0.94);
+}
+.controller .latency {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 0.6rem;
+  text-align: center;
+  margin: 0;
+}
+.controller .latency dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.controller .latency dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.controller .hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

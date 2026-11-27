@@ -1,0 +1,10 @@
+{
+  // Browser side: console page + controller page. Output: public/js/ (served as static files)
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "public/js",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["src/web", "src/shared"]
+}

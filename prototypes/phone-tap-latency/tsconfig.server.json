@@ -1,0 +1,10 @@
+{
+  // Node side: realtime server + load/bot tools. Output: dist/
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": ["src/server", "src/shared", "src/tools"]
+}
